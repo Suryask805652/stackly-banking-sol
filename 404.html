@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>STACKLY · 404 page not found</title>
+  <!-- Google Fonts + Font Awesome 6 -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* -------------------------------
+       RESET + GLOBAL – same NEXBANK identity
+    ------------------------------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0a0e17;
+      color: #fff;
+      line-height: 1.5;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* ===== BACKGROUND ANIME – identical to main banking site ===== */
+    .bg-anime-404 {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      background: radial-gradient(ellipse at 70% 30%, rgba(12, 44, 84, 0.75) 0%, rgba(6, 16, 30, 0.98) 80%),
+                  linear-gradient(125deg, #00172b 0%, #07111e 90%);
+      background-blend-mode: overlay;
+    }
+
+    .gradient-orb-404 {
+      position: fixed;
+      width: 80vw;
+      height: 80vw;
+      max-width: 1200px;
+      max-height: 1200px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(0, 199, 255, 0.14) 0%, rgba(20, 80, 200, 0.06) 60%, transparent 85%);
+      filter: blur(100px);
+      z-index: -1;
+      animation: floatSoft 18s infinite alternate ease-in-out;
+    }
+
+    .orb-1-404 {
+      top: -20vh;
+      right: -10vw;
+      background: rgba(0, 170, 255, 0.1);
+    }
+
+    .orb-2-404 {
+      bottom: -15vh;
+      left: -5vw;
+      width: 70vw;
+      height: 70vw;
+      background: radial-gradient(circle, rgba(70, 130, 255, 0.08) 0%, transparent 80%);
+      animation-delay: -7s;
+      filter: blur(120px);
+    }
+
+    .particle-network-404 {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        radial-gradient(circle at 12% 45%, rgba(255,255,255,0.03) 1px, transparent 1px),
+        radial-gradient(circle at 82% 68%, rgba(150,220,255,0.02) 1px, transparent 1px),
+        radial-gradient(circle at 37% 22%, rgba(255,255,255,0.015) 2px, transparent 2px);
+      background-size: 70px 70px, 90px 90px, 110px 110px;
+      z-index: -1;
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    @keyframes floatSoft {
+      0% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-15px) scale(1.02); }
+      100% { transform: translateY(0px) scale(1); }
+    }
+
+    /* ===== PROFESSIONAL FADE ANIMATIONS ===== */
+    @keyframes fadeSlideUp {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    @keyframes glowPulse {
+      0% { text-shadow: 0 0 20px rgba(0,180,255,0.2); }
+      50% { text-shadow: 0 0 45px rgba(0,200,255,0.5); }
+      100% { text-shadow: 0 0 20px rgba(0,180,255,0.2); }
+    }
+
+    .animate-fade-slide {
+      opacity: 0;
+      animation: fadeSlideUp 0.8s cubic-bezier(0.15, 0.85, 0.3, 1) forwards;
+    }
+
+    .animate-fade-in {
+      opacity: 0;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    .delay-1 { animation-delay: 0.2s; }
+    .delay-2 { animation-delay: 0.4s; }
+    .delay-3 { animation-delay: 0.6s; }
+    .delay-4 { animation-delay: 0.8s; }
+    .delay-5 { animation-delay: 1.0s; }
+    .delay-6 { animation-delay: 1.2s; }
+
+    /* ===== 404 CARD – glassmorphism, professional ===== */
+    .container-404 {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 10;
+      width: 100%;
+    }
+
+    .error-card {
+      background: rgba(8, 20, 38, 0.7);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(0, 200, 255, 0.15);
+      border-radius: 56px;
+      padding: 70px 60px;
+      box-shadow: 0 40px 70px -20px rgba(0,0,0,0.6);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      max-width: 900px;
+      margin: 40px auto;
+    }
+
+    .error-code {
+      font-size: 12rem;
+      font-weight: 800;
+      line-height: 1;
+      background: linear-gradient(to right, #ffffff, #b0e6ff, #86d4ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -8px;
+      margin-bottom: 16px;
+      filter: drop-shadow(0 10px 20px rgba(0,120,210,0.2));
+      animation: glowPulse 4s infinite ease-in-out;
+    }
+
+    .error-title {
+      font-size: 2.8rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      background: linear-gradient(to right, #ffffff, #d0ecff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .error-message {
+      font-size: 1.2rem;
+      color: rgba(210, 235, 255, 0.9);
+      max-width: 600px;
+      margin-bottom: 36px;
+      font-weight: 350;
+    }
+
+    .divider {
+      width: 120px;
+      height: 4px;
+      background: linear-gradient(90deg, #00a6ff, #80e0ff, #00a6ff);
+      border-radius: 4px;
+      margin: 16px 0 32px;
+      border: none;
+      opacity: 0.6;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 20px;
+      margin-bottom: 20px;
+    }
+
+    .btn-404 {
+      padding: 16px 40px;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1.05rem;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(20, 35, 55, 0.6);
+      backdrop-filter: blur(8px);
+      color: white;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    .btn-primary-404 {
+      background: linear-gradient(165deg, #0055c9, #003d99);
+      border: 1px solid rgba(0, 200, 255, 0.5);
+      box-shadow: 0 8px 22px -6px #0066cc70;
+    }
+
+    .btn-primary-404:hover {
+      background: linear-gradient(165deg, #1a6ad0, #0049b3);
+      border-color: #6bc8ff;
+      box-shadow: 0 12px 28px -6px #0099ffb0;
+      transform: translateY(-4px);
+    }
+
+    .btn-outline-404 {
+      background: transparent;
+      border: 1px solid rgba(0, 180, 255, 0.5);
+    }
+
+    .btn-outline-404:hover {
+      background: rgba(0, 150, 255, 0.1);
+      border-color: #9ad9ff;
+      transform: translateY(-4px);
+    }
+
+    .help-links {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 36px;
+    }
+
+    .help-link {
+      color: rgba(200, 230, 255, 0.8);
+      text-decoration: none;
+      font-size: 1rem;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .help-link i {
+      color: #64d0ff;
+    }
+
+    .help-link:hover {
+      color: white;
+      transform: scale(1.05);
+    }
+
+    /* small NEXBANK logo / navigation hint */
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .brand-mini i {
+      font-size: 2.2rem;
+      color: #4ec9ff;
+      filter: drop-shadow(0 0 10px rgba(0,170,255,0.3));
+    }
+
+    .brand-mini span {
+      font-weight: 700;
+      font-size: 1.8rem;
+      letter-spacing: -0.03em;
+      background: linear-gradient(to right, #fff, #c2e4ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* ===== FULL RESPONSIVE with mobile media queries ===== */
+    @media (max-width: 768px) {
+      .error-card {
+        padding: 50px 32px;
+        border-radius: 48px;
+        margin: 30px 16px;
+      }
+
+      .error-code {
+        font-size: 8rem;
+        letter-spacing: -4px;
+      }
+
+      .error-title {
+        font-size: 2rem;
+      }
+
+      .error-message {
+        font-size: 1.05rem;
+        padding: 0 12px;
+      }
+
+      .btn-404 {
+        padding: 14px 32px;
+        font-size: 0.95rem;
+      }
+
+      .help-links {
+        gap: 24px;
+      }
+
+      .brand-mini span {
+        font-size: 1.5rem;
+      }
+      
+      .brand-mini i {
+        font-size: 1.8rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .error-card {
+        padding: 40px 24px;
+        border-radius: 40px;
+      }
+
+      .error-code {
+        font-size: 6rem;
+        letter-spacing: -2px;
+      }
+
+      .error-title {
+        font-size: 1.7rem;
+        margin-bottom: 16px;
+      }
+
+      .error-message {
+        font-size: 0.95rem;
+        margin-bottom: 28px;
+      }
+
+      .action-buttons {
+        gap: 16px;
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .btn-404 {
+        width: 100%;
+        justify-content: center;
+        padding: 14px 20px;
+      }
+
+      .divider {
+        width: 80px;
+        margin: 12px 0 24px;
+      }
+
+      .help-links {
+        flex-direction: column;
+        gap: 16px;
+        align-items: center;
+      }
+
+      .help-link {
+        font-size: 0.95rem;
+      }
+
+      .brand-mini {
+        margin-bottom: 20px;
+      }
+
+      .brand-mini span {
+        font-size: 1.3rem;
+      }
+
+      .brand-mini i {
+        font-size: 1.6rem;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .error-code {
+        font-size: 4.8rem;
+      }
+
+      .error-title {
+        font-size: 1.4rem;
+      }
+
+      .error-card {
+        padding: 32px 18px;
+      }
+    }
+
+    /* for landscape small phones */
+    @media (max-height: 600px) and (orientation: landscape) {
+      .error-card {
+        padding: 30px 40px;
+        margin: 20px auto;
+      }
+
+      .error-code {
+        font-size: 5.5rem;
+      }
+
+      .brand-mini {
+        margin-bottom: 10px;
+      }
+    }
+
+    /* additional micro interaction */
+    .fa-regular, .fas, .far {
+      transition: all 0.2s;
+    }
+
+    hr {
+      border: none;
+    }
+
+    .stats-hint {
+      margin-top: 40px;
+      color: rgba(170, 220, 255, 0.5);
+      font-size: 0.85rem;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+  <!-- BACKGROUND ANIME – identical to NEXBANK professional site -->
+  <div class="bg-anime-404"></div>
+  <div class="gradient-orb-404 orb-1-404"></div>
+  <div class="gradient-orb-404 orb-2-404"></div>
+  <div class="particle-network-404"></div>
+
+  <div class="container-404">
+    <!-- 404 CARD - fully responsive glass card -->
+    <div class="error-card animate-fade-slide">
+      
+      <!-- subtle brand element (same as banking site) -->
+      <div class="brand-mini animate-fade-slide delay-1">
+        <i class="fas fa-building-columns"></i>
+        <span>STACKLY</span>
+      </div>
+
+      <!-- 404 main visual -->
+      <div class="error-code animate-fade-slide delay-2">
+        404
+      </div>
+      
+      <h1 class="error-title animate-fade-slide delay-3">
+        page not found
+      </h1>
+      
+      <p class="error-message animate-fade-slide delay-3">
+        <i class="fas fa-shield-haltered" style="color: #5fc3ff; margin-right: 8px;"></i> 
+        The requested URL was not found on this server. Our team has been notified — or you can navigate home.
+      </p>
+      
+      <hr class="divider animate-fade-scale delay-4">
+
+      <!-- primary actions -->
+      <div class="action-buttons animate-fade-slide delay-4">
+        <a href="index.html" class="btn-404 btn-primary-404">
+          <i class="fas fa-home"></i> back to homepage
+        </a>
+        <a href="404.html" class="btn-404 btn-outline-404">
+          <i class="fas fa-envelope"></i> contact support
+        </a>
+      </div>
+
+      <!-- helpful resources (like in footer) -->
+      <div class="help-links animate-fade-slide delay-5">
+        <a href="404.html" class="help-link"><i class="fas fa-rocket"></i> Sandbox</a>
+        <a href="404.html" class="help-link"><i class="fas fa-file-lines"></i> API docs</a>
+        <a href="404.html" class="help-link"><i class="fas fa-circle-question"></i> Help center</a>
+        <a href="404.html" class="help-link"><i class="fas fa-arrow-right"></i> System status</a>
+      </div>
+
+      <!-- small trust badge / status hint (professional touch) -->
+      <div class="stats-hint animate-fade-in delay-6">
+        <span><i class="fas fa-check-circle" style="color: #48e0a0;"></i> all other systems operational</span>
+        <span><i class="fas fa-clock"></i> 99.998% uptime</span>
+      </div>
+    </div>
+
+    <!-- hidden SEO friendly text but stays invisible, only decorative? no, it's visible but subtle, responsive already -->
+  </div>
+
+  <!-- subtle script for extra polish -->
+  <script>
+    (function() {
+      // adds a bit of interactive glow to 404 numbers? purely visual.
+      console.log('Stackly 404 page · fully responsive, mobile media queries ready');
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>Stackly · institutional banking</title>
+  <!-- Google Fonts + Font Awesome 6 -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <style>
+    /* -------------------------------
+       PROFESSIONAL COLOR SYSTEM
+      - Navy Blue (#0A1929) - primary background
+      - Slate Blue (#1E2F4A) - secondary/elevated
+      - Steel Blue (#2C3E5C) - borders/accents
+      - Gold (#C4A77D) - primary accent
+      - Warm Sand (#E5D5C0) - secondary accent
+      - White (#FFFFFF) - text primary
+      - Off-White (#F0F4F8) - text secondary
+    ------------------------------- */
+    :root {
+      --navy: #0A1929;
+      --navy-light: #1E2F4A;
+      --navy-lighter: #2C3E5C;
+      --slate: #334E68;
+      --gold: #C4A77D;
+      --gold-light: #E5D5C0;
+      --sand: #F0F4F8;
+      --white: #FFFFFF;
+      --off-white: #E2E8F0;
+      --gray: #94A3B8;
+      
+      --gradient-gold: linear-gradient(135deg, #C4A77D, #B2926A);
+      --gradient-navy: linear-gradient(135deg, #0A1929, #1E2F4A);
+      --shadow-sm: 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+      --border-radius: 8px;
+      --border-radius-lg: 16px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--navy);
+      color: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+      width: 100%;
+      font-weight: 400;
+    }
+
+    body.menu-open {
+      overflow: hidden;
+      position: fixed;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ===== TYPOGRAPHY ===== */
+    h1, h2, h3, h4, h5, h6 {
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes rotateIn {
+      from { opacity: 0; transform: rotate(-5deg) scale(0.95); }
+      to { opacity: 1; transform: rotate(0) scale(1); }
+    }
+
+    @keyframes blurIn {
+      from { opacity: 0; filter: blur(10px); }
+      to { opacity: 1; filter: blur(0); }
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(196, 167, 125, 0.4); }
+      70% { box-shadow: 0 0 0 10px rgba(196, 167, 125, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(196, 167, 125, 0); }
+    }
+
+    .animate-fade {
+      animation: fadeIn 0.8s ease forwards;
+    }
+
+    .animate-up {
+      animation: slideUp 0.6s ease forwards;
+      opacity: 0;
+    }
+
+    .animate-down {
+      animation: slideDown 0.6s ease forwards;
+      opacity: 0;
+    }
+
+    .animate-left {
+      animation: slideInLeft 0.6s ease forwards;
+      opacity: 0;
+    }
+
+    .animate-right {
+      animation: slideInRight 0.6s ease forwards;
+      opacity: 0;
+    }
+
+    .animate-scale {
+      animation: scaleIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      opacity: 0;
+    }
+
+    .animate-rotate {
+      animation: rotateIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      opacity: 0;
+    }
+
+    .animate-blur {
+      animation: blurIn 0.8s ease forwards;
+      opacity: 0;
+    }
+
+    .animate-float {
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    .delay-4 { animation-delay: 0.4s; }
+    .delay-5 { animation-delay: 0.5s; }
+    .delay-6 { animation-delay: 0.6s; }
+    .delay-7 { animation-delay: 0.7s; }
+    .delay-8 { animation-delay: 0.8s; }
+
+    /* ===== BACKGROUND ===== */
+    .bg-pattern {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        radial-gradient(circle at 25% 0%, rgba(196, 167, 125, 0.03) 0%, transparent 50%),
+        radial-gradient(circle at 75% 100%, rgba(196, 167, 125, 0.03) 0%, transparent 50%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .bg-grid {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        linear-gradient(rgba(46, 62, 80, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(46, 62, 80, 0.1) 1px, transparent 1px);
+      background-size: 50px 50px;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* ===== LAYOUT ===== */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+      position: relative;
+      z-index: 10;
+      width: 100%;
+    }
+
+    /* ===== PROFESSIONAL NAVIGATION ===== */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 0;
+      position: relative;
+      z-index: 100;
+      border-bottom: 1px solid rgba(196, 167, 125, 0.15);
+    }
+
+    .nav-brand {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--white);
+    }
+
+    .nav-brand span {
+      color: var(--gold);
+      font-weight: 300;
+      margin-left: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 48px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--off-white);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gold);
+      transition: width 0.2s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* ===== BUTTONS - PROFESSIONAL ===== */
+    .btn {
+      padding: 12px 28px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: 0.01em;
+    }
+
+    .btn-primary {
+      background: var(--gradient-gold);
+      color: var(--navy);
+      box-shadow: 0 4px 12px rgba(196, 167, 125, 0.2);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #B2926A, #C4A77D);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(196, 167, 125, 0.3);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid rgba(196, 167, 125, 0.5);
+      color: var(--white);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      background: rgba(196, 167, 125, 0.05);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--white);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* ===== MOBILE MENU - CLEAN ===== */
+    .mobile-menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 6px;
+      background: rgba(196, 167, 125, 0.1);
+      border: 1px solid rgba(196, 167, 125, 0.2);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .mobile-menu-toggle i {
+      font-size: 1.3rem;
+      color: var(--gold);
+    }
+
+    .mobile-menu-toggle:hover {
+      background: rgba(196, 167, 125, 0.2);
+    }
+
+    .mobile-nav {
+      display: none;
+      position: absolute;
+      top: calc(100% + 16px);
+      left: 0;
+      right: 0;
+      background: var(--navy);
+      border: 1px solid rgba(196, 167, 125, 0.2);
+      border-radius: 12px;
+      padding: 24px;
+      z-index: 1000;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .mobile-nav.show {
+      display: block;
+      animation: slideUp 0.3s ease;
+    }
+
+    .mobile-nav a {
+      display: block;
+      padding: 16px 20px;
+      color: var(--off-white);
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 500;
+      border-radius: 6px;
+      transition: 0.2s;
+      border-bottom: 1px solid rgba(196, 167, 125, 0.1);
+    }
+
+    .mobile-nav a:last-child {
+      border-bottom: none;
+    }
+
+    .mobile-nav a:hover {
+      background: rgba(196, 167, 125, 0.1);
+      color: var(--gold);
+      padding-left: 28px;
+    }
+
+    .mobile-nav a i {
+      margin-right: 12px;
+      color: var(--gold);
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      padding: 60px 0 80px;
+      align-items: center;
+    }
+
+    .hero-left h1 {
+      font-size: 3.2rem;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      color: var(--white);
+    }
+
+    .hero-left h1 span {
+      color: var(--gold);
+      border-bottom: 2px solid var(--gold);
+      display: inline-block;
+      padding-bottom: 4px;
+    }
+
+    .hero-left p {
+      font-size: 1.1rem;
+      color: var(--gray);
+      margin-bottom: 32px;
+      max-width: 500px;
+      line-height: 1.6;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 20px;
+      background: rgba(196, 167, 125, 0.1);
+      border: 1px solid rgba(196, 167, 125, 0.2);
+      border-radius: 40px;
+      font-size: 0.85rem;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-right {
+      background: var(--navy-light);
+      border: 1px solid rgba(196, 167, 125, 0.15);
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .stat-item h3 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .stat-item p {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--gray);
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid rgba(196, 167, 125, 0.15);
+      margin: 28px 0 24px;
+    }
+
+    .metrics-footer {
+      display: flex;
+      justify-content: space-between;
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+
+    .metrics-footer i {
+      color: var(--gold);
+      margin-right: 6px;
+    }
+
+    /* ===== SECTION STYLES ===== */
+    .section-header {
+      margin: 80px 0 40px;
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--white);
+    }
+
+    .section-title span {
+      color: var(--gold);
+    }
+
+    .section-desc {
+      font-size: 1.1rem;
+      color: var(--gray);
+      max-width: 600px;
+    }
+
+    /* ===== FEATURE CARDS ===== */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 28px;
+      margin: 40px 0;
+    }
+
+    .feature-card {
+      background: var(--navy-light);
+      border: 1px solid rgba(196, 167, 125, 0.1);
+      border-radius: 16px;
+      padding: 36px 32px;
+      transition: all 0.3s;
+    }
+
+    .feature-card:hover {
+      border-color: rgba(196, 167, 125, 0.3);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.3);
+    }
+
+    .feature-tag {
+      display: inline-block;
+      padding: 6px 16px;
+      background: rgba(196, 167, 125, 0.1);
+      border: 1px solid rgba(196, 167, 125, 0.2);
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 24px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .feature-icon {
+      font-size: 2.2rem;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: var(--white);
+    }
+
+    .feature-card p {
+      color: var(--gray);
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    /* ===== UPDATES GRID ===== */
+    .updates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      margin: 40px 0;
+    }
+
+    .update-card {
+      background: rgba(30, 47, 74, 0.5);
+      border: 1px solid rgba(196, 167, 125, 0.1);
+      border-radius: 12px;
+      padding: 28px;
+      transition: 0.2s;
+    }
+
+    .update-card:hover {
+      background: var(--navy-light);
+      border-color: rgba(196, 167, 125, 0.2);
+    }
+
+    .update-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      background: var(--navy-lighter);
+      border-radius: 40px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 16px;
+      letter-spacing: 0.5px;
+    }
+
+    .update-icon {
+      font-size: 1.8rem;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .update-card h4 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--white);
+    }
+
+    .update-card p {
+      color: var(--gray);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    /* ===== SHOWCASE BANNER ===== */
+    .showcase {
+      background: linear-gradient(135deg, #1E2F4A, #0A1929);
+      border: 1px solid rgba(196, 167, 125, 0.2);
+      border-radius: 20px;
+      padding: 56px 48px;
+      margin: 60px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    .showcase-text h2 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--white);
+    }
+
+    .showcase-text h2 i {
+      color: var(--gold);
+      margin-right: 8px;
+    }
+
+    .showcase-text p {
+      font-size: 1rem;
+      color: var(--off-white);
+      opacity: 0.9;
+      max-width: 500px;
+    }
+
+    .pill-group {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 10px 24px;
+      border-radius: 40px;
+      border: 1px solid rgba(196, 167, 125, 0.2);
+      color: var(--gold-light);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .pill i {
+      margin-right: 6px;
+      color: var(--gold);
+    }
+
+    /* ===== LATTER SLIDER - UNIQUE ANIMATION SECTION ===== */
+    .latter-slider {
+      background: var(--navy-light);
+      border: 1px solid rgba(196, 167, 125, 0.15);
+      border-radius: 24px;
+      padding: 60px 48px;
+      margin: 60px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .latter-slider::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(196, 167, 125, 0.03) 0%, transparent 70%);
+      animation: rotateIn 20s linear infinite;
+    }
+
+    .latter-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+      gap: 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .latter-title {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .latter-title i {
+      font-size: 2.2rem;
+      color: var(--gold);
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .latter-title h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .latter-title h2 span {
+      color: var(--gold);
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 4px;
+    }
+
+    .latter-controls {
+      display: flex;
+      gap: 16px;
+    }
+
+    .latter-control {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(196, 167, 125, 0.1);
+      border: 1px solid rgba(196, 167, 125, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .latter-control:hover {
+      background: var(--gold);
+      color: var(--navy);
+      transform: scale(1.1);
+    }
+
+    .latter-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .latter-card {
+      background: rgba(10, 25, 41, 0.7);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(196, 167, 125, 0.15);
+      border-radius: 20px;
+      padding: 32px;
+      transition: all 0.4s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .latter-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 0;
+      background: var(--gradient-gold);
+      transition: height 0.3s ease;
+    }
+
+    .latter-card:hover::before {
+      height: 100%;
+    }
+
+    .latter-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      border-color: rgba(196, 167, 125, 0.3);
+      box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.4);
+    }
+
+    .latter-card-icon {
+      font-size: 2rem;
+      color: var(--gold);
+      margin-bottom: 20px;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .latter-card h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: var(--white);
+    }
+
+    .latter-card p {
+      color: var(--gray);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .latter-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 16px;
+      border-top: 1px solid rgba(196, 167, 125, 0.1);
+    }
+
+    .latter-date {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--gold-light);
+      font-size: 0.8rem;
+    }
+
+    .latter-date i {
+      color: var(--gold);
+    }
+
+    .latter-badge {
+      padding: 4px 12px;
+      background: rgba(196, 167, 125, 0.15);
+      border-radius: 30px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--gold);
+      border: 1px solid rgba(196, 167, 125, 0.2);
+    }
+
+    /* ===== NEWSLETTER - NO AUTO COMPLETE ===== */
+    .newsletter {
+      background: var(--navy-light);
+      border: 1px solid rgba(196, 167, 125, 0.15);
+      border-radius: 16px;
+      padding: 48px;
+      margin: 40px 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .newsletter h3 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--white);
+    }
+
+    .newsletter p {
+      color: var(--gray);
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .newsletter-input {
+      padding: 14px 20px;
+      border-radius: 6px;
+      border: 1px solid rgba(196, 167, 125, 0.2);
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--white);
+      font-size: 0.95rem;
+      min-width: 280px;
+      outline: none;
+      transition: 0.2s;
+      autocomplete: off;
+      -webkit-autocomplete: off;
+    }
+
+    .newsletter-input:focus {
+      border-color: var(--gold);
+      background: rgba(196, 167, 125, 0.05);
+    }
+
+    .newsletter-input::placeholder {
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    /* ===== SWIPER SLIDER ===== */
+    .swiper {
+      width: 100%;
+      height: 450px;
+      border-radius: 16px;
+      border: 1px solid rgba(196, 167, 125, 0.15);
+      overflow: hidden;
+    }
+
+    .swiper-slide {
+      position: relative;
+    }
+
+    .swiper-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .slide-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 40px 32px 30px;
+      background: linear-gradient(to top, rgba(10, 25, 41, 0.95), transparent);
+      color: var(--white);
+      font-size: 1.4rem;
+      font-weight: 600;
+    }
+
+    .slide-caption span {
+      display: inline-block;
+      padding: 6px 16px;
+      background: rgba(196, 167, 125, 0.2);
+      backdrop-filter: blur(4px);
+      border-radius: 40px;
+      font-size: 0.8rem;
+      margin-left: 12px;
+      border: 1px solid rgba(196, 167, 125, 0.3);
+      color: var(--gold-light);
+    }
+
+    .swiper-button-prev,
+    .swiper-button-next {
+      color: var(--gold);
+    }
+
+    .swiper-pagination-bullet {
+      background: rgba(255, 255, 255, 0.5);
+    }
+
+    .swiper-pagination-bullet-active {
+      background: var(--gold);
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: rgba(10, 25, 41, 0.95);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(196, 167, 125, 0.15);
+      border-radius: 24px 24px 0 0;
+      padding: 60px 48px 40px;
+      margin-top: 80px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 2fr 1.5fr;
+      gap: 50px;
+    }
+
+    .footer-brand p {
+      color: var(--gray);
+      margin: 20px 0 16px;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .social-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: rgba(196, 167, 125, 0.1);
+      border: 1px solid rgba(196, 167, 125, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 1.1rem;
+      transition: 0.2s;
+    }
+
+    .social-icon:hover {
+      background: var(--gold);
+      color: var(--navy);
+      transform: translateY(-2px);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+
+    .footer-col p {
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: var(--white);
+      font-size: 1rem;
+    }
+
+    .footer-col a {
+      display: block;
+      color: var(--gray);
+      text-decoration: none;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+      transition: 0.2s;
+    }
+
+    .footer-col a:hover {
+      color: var(--gold);
+      transform: translateX(4px);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 48px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(196, 167, 125, 0.15);
+      color: var(--gray);
+      font-size: 0.85rem;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-bottom i {
+      color: var(--gold);
+    }
+
+    /* ===== VALIDATION MESSAGES ===== */
+    .validation-message {
+      padding: 12px 20px;
+      border-radius: 6px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .validation-message.show {
+      display: block;
+      animation: slideUp 0.3s ease;
+    }
+
+    .validation-message.success {
+      background: rgba(196, 167, 125, 0.1);
+      border: 1px solid rgba(196, 167, 125, 0.3);
+      color: var(--gold-light);
+    }
+
+    .validation-message.error {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #FECACA;
+    }
+
+    /* ===== FULLY RESPONSIVE MEDIA QUERIES ===== */
+    
+    /* Desktop */
+    @media (max-width: 1200px) {
+      .container { padding: 0 28px; }
+      .hero-left h1 { font-size: 2.8rem; }
+      .latter-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* Tablet Landscape */
+    @media (max-width: 992px) {
+      .nav-links { display: none; }
+      .desktop-login-btn { display: none; }
+      
+      .mobile-menu-toggle { 
+        display: flex !important; 
+      }
+      
+      nav { 
+        padding: 20px 0; 
+      }
+      
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 40px 0 60px;
+      }
+      
+      .hero-left {
+        text-align: center;
+      }
+      
+      .hero-left p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      
+      .hero-buttons {
+        justify-content: center;
+      }
+      
+      .hero-right {
+        max-width: 600px;
+        margin: 0 auto;
+        width: 100%;
+      }
+      
+      .badge {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      
+      .section-title {
+        text-align: center;
+      }
+      
+      .section-desc {
+        text-align: center;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      
+      .showcase {
+        flex-direction: column;
+        text-align: center;
+        padding: 48px 32px;
+      }
+      
+      .pill-group {
+        justify-content: center;
+      }
+      
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      
+      .footer-links {
+        justify-content: space-between;
+      }
+      
+      .swiper {
+        height: 400px;
+      }
+      
+      .newsletter {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      
+      .newsletter-form {
+        width: 100%;
+      }
+      
+      .newsletter-input {
+        width: 100%;
+      }
+      
+      .latter-slider {
+        padding: 48px 32px;
+      }
+      
+      .latter-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .latter-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    /* Tablet Portrait */
+    @media (max-width: 768px) {
+      .container { padding: 0 24px; }
+      
+      .nav-brand { 
+        font-size: 1.3rem; 
+      }
+      
+      .mobile-menu-toggle {
+        width: 42px;
+        height: 42px;
+      }
+      
+      .hero-left h1 { 
+        font-size: 2.2rem; 
+      }
+      
+      .hero-left p { 
+        font-size: 1rem; 
+      }
+      
+      .hero-right { 
+        padding: 32px; 
+      }
+      
+      .stats-grid { 
+        gap: 24px; 
+      }
+      
+      .stat-item h3 { 
+        font-size: 1.8rem; 
+      }
+      
+      .section-title { 
+        font-size: 1.8rem; 
+      }
+      
+      .section-desc { 
+        font-size: 1rem; 
+      }
+      
+      .features-grid { 
+        grid-template-columns: 1fr; 
+        gap: 20px; 
+      }
+      
+      .feature-card { 
+        padding: 32px; 
+      }
+      
+      .updates-grid { 
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 16px; 
+      }
+      
+      .update-card { 
+        padding: 24px; 
+      }
+      
+      .showcase { 
+        padding: 40px 28px; 
+      }
+      
+      .showcase-text h2 { 
+        font-size: 1.6rem; 
+      }
+      
+      .newsletter { 
+        padding: 40px 28px; 
+      }
+      
+      .newsletter h3 { 
+        font-size: 1.4rem; 
+      }
+      
+      .swiper { 
+        height: 350px; 
+      }
+      
+      .slide-caption { 
+        font-size: 1.2rem; 
+        padding: 30px 24px; 
+      }
+      
+      footer { 
+        padding: 48px 28px 32px; 
+      }
+      
+      .footer-links { 
+        gap: 32px; 
+      }
+      
+      .latter-slider {
+        padding: 40px 24px;
+      }
+      
+      .latter-title h2 {
+        font-size: 1.6rem;
+      }
+      
+      .latter-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      
+      .latter-card {
+        padding: 28px;
+      }
+    }
+
+    /* Mobile */
+    @media (max-width: 576px) {
+      .container { padding: 0 20px; }
+      
+      .nav-brand { 
+        font-size: 1.2rem; 
+      }
+      
+      .mobile-menu-toggle {
+        width: 40px;
+        height: 40px;
+      }
+      
+      .mobile-nav {
+        padding: 20px;
+      }
+      
+      .mobile-nav a {
+        padding: 14px 16px;
+        font-size: 0.95rem;
+      }
+      
+      .hero { 
+        padding: 20px 0 40px; 
+      }
+      
+      .hero-left h1 { 
+        font-size: 1.8rem; 
+      }
+      
+      .hero-left p { 
+        font-size: 0.95rem; 
+        margin-bottom: 24px; 
+      }
+      
+      .hero-buttons { 
+        gap: 12px; 
+      }
+      
+      .btn { 
+        padding: 10px 20px; 
+        font-size: 0.9rem; 
+      }
+      
+      .hero-right { 
+        padding: 24px; 
+        border-radius: 16px; 
+      }
+      
+      .stats-grid { 
+        gap: 20px; 
+      }
+      
+      .stat-item h3 { 
+        font-size: 1.5rem; 
+      }
+      
+      .badge { 
+        padding: 6px 16px; 
+        font-size: 0.8rem; 
+      }
+      
+      .section-header { 
+        margin: 60px 0 30px; 
+      }
+      
+      .section-title { 
+        font-size: 1.6rem; 
+      }
+      
+      .features-grid { 
+        margin: 30px 0; 
+      }
+      
+      .feature-card { 
+        padding: 28px; 
+      }
+      
+      .feature-icon { 
+        font-size: 2rem; 
+      }
+      
+      .feature-card h3 { 
+        font-size: 1.2rem; 
+      }
+      
+      .updates-grid { 
+        grid-template-columns: 1fr; 
+      }
+      
+      .update-card { 
+        padding: 22px; 
+      }
+      
+      .showcase { 
+        padding: 32px 24px; 
+        border-radius: 16px; 
+        margin: 40px 0; 
+      }
+      
+      .showcase-text h2 { 
+        font-size: 1.4rem; 
+      }
+      
+      .pill { 
+        padding: 8px 20px; 
+        font-size: 0.85rem; 
+      }
+      
+      .newsletter { 
+        padding: 32px 24px; 
+        border-radius: 12px; 
+      }
+      
+      .newsletter h3 { 
+        font-size: 1.3rem; 
+      }
+      
+      .newsletter p { 
+        font-size: 0.9rem; 
+      }
+      
+      .newsletter-input { 
+        padding: 12px 18px; 
+        min-width: 100%; 
+      }
+      
+      .newsletter-btn { 
+        width: 100%; 
+        justify-content: center;
+      }
+      
+      .swiper { 
+        height: 280px; 
+      }
+      
+      .slide-caption { 
+        font-size: 1rem; 
+        padding: 20px 18px; 
+      }
+      
+      .slide-caption span { 
+        padding: 4px 12px; 
+        font-size: 0.7rem; 
+        margin-left: 8px; 
+      }
+      
+      footer { 
+        padding: 40px 24px 24px; 
+        margin-top: 60px; 
+      }
+      
+      .footer-grid { 
+        gap: 32px; 
+      }
+      
+      .social-links { 
+        gap: 12px; 
+      }
+      
+      .social-icon { 
+        width: 38px; 
+        height: 38px; 
+        font-size: 1rem; 
+      }
+      
+      .footer-links { 
+        flex-direction: column; 
+        gap: 28px; 
+      }
+      
+      .footer-col p { 
+        margin-bottom: 16px; 
+      }
+      
+      .footer-bottom { 
+        flex-direction: column; 
+        text-align: center; 
+        margin-top: 32px; 
+        padding-top: 20px; 
+      }
+      
+      .latter-slider {
+        padding: 32px 20px;
+        margin: 40px 0;
+      }
+      
+      .latter-title {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .latter-title h2 {
+        font-size: 1.4rem;
+      }
+      
+      .latter-controls {
+        width: 100%;
+        justify-content: center;
+      }
+      
+      .latter-card {
+        padding: 24px;
+      }
+      
+      .latter-card h3 {
+        font-size: 1.2rem;
+      }
+    }
+
+    /* Mobile Small */
+    @media (max-width: 375px) {
+      .container { padding: 0 16px; }
+      
+      .hero-left h1 { 
+        font-size: 1.6rem; 
+      }
+      
+      .hero-right { 
+        padding: 20px; 
+      }
+      
+      .stat-item h3 { 
+        font-size: 1.3rem; 
+      }
+      
+      .section-title { 
+        font-size: 1.4rem; 
+      }
+      
+      .feature-card { 
+        padding: 24px; 
+      }
+      
+      .showcase-text h2 { 
+        font-size: 1.2rem; 
+      }
+      
+      .swiper { 
+        height: 240px; 
+      }
+      
+      .latter-title h2 {
+        font-size: 1.2rem;
+      }
+      
+      .latter-card {
+        padding: 20px;
+      }
+    }
+
+    /* Landscape Mode */
+    @media (max-width: 992px) and (orientation: landscape) {
+      .hero { 
+        padding: 20px 0; 
+      }
+      
+      .hero-right { 
+        max-width: 500px; 
+      }
+      
+      .features-grid { 
+        grid-template-columns: repeat(2, 1fr); 
+      }
+      
+      .updates-grid { 
+        grid-template-columns: repeat(3, 1fr); 
+      }
+      
+      .swiper { 
+        height: 300px; 
+      }
+      
+      .mobile-nav { 
+        max-height: 80vh; 
+        overflow-y: auto; 
+      }
+      
+      .latter-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* iOS Fix */
+    @supports (-webkit-touch-callout: none) {
+      .mobile-nav {
+        height: auto;
+        max-height: 70vh;
+        overflow-y: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- PROFESSIONAL BACKGROUND -->
+  <div class="bg-pattern"></div>
+  <div class="bg-grid"></div>
+
+  <div class="container">
+    <!-- NAVIGATION - NO LOGO, CLEAN TYPOGRAPHY -->
+    <nav>
+      <div class="nav-brand animate-fade">
+    <a href="/" style="text-decoration: none; color: inherit;">
+      STACKLY<span>.</span>
+    </a>
+  </div>
+      
+      <div class="nav-links">
+        <a href="404.html" class="animate-up delay-1">Solutions</a>
+        <a href="404.html" class="animate-up delay-2">Industries</a>
+        <a href="404.html" class="animate-up delay-3">Developers</a>
+        <a href="404.html" class="animate-up delay-4">Company</a>
+      </div>
+      
+      <div style="display: flex; align-items: center; gap: 16px;">
+        <button class="btn btn-secondary desktop-login-btn animate-up delay-5" onclick="window.location.href='404.html'">
+          <i class="fas fa-lock"></i> Sign in
+        </button>
+        <div class="mobile-menu-toggle" id="mobileMenuToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+      
+      <!-- MOBILE NAVIGATION -->
+      <div class="mobile-nav" id="mobileNav">
+        <a href="404.html"><i class="fas fa-compass"></i> Solutions</a>
+        <a href="404.html"><i class="fas fa-building"></i> Industries</a>
+        <a href="404.html"><i class="fas fa-code"></i> Developers</a>
+        <a href="404.html"><i class="fas fa-users"></i> Company</a>
+        <a href="404.html"><i class="fas fa-lock"></i> Sign in</a>
+      </div>
+    </nav>
+
+    <!-- HERO - SOPHISTICATED BANKING -->
+    <div class="hero">
+      <div class="hero-left">
+        <span class="badge animate-up">
+          <i class="fas fa-shield"></i> SOC2 · ISO 27001 · GDPR
+        </span>
+        <h1 class="animate-up delay-1">
+          Banking infrastructure for <span>institutions</span>
+        </h1>
+        <p class="animate-up delay-2">
+          Modern core banking, real-time payments, and embedded finance. Trusted by 200+ financial institutions globally.
+        </p>
+        <div class="hero-buttons animate-up delay-3">
+          <button class="btn btn-primary" onclick="window.location.href='404.html'">
+            <i class="fas fa-arrow-right"></i> Start building
+          </button>
+          <button class="btn btn-outline" onclick="window.location.href='404.html'">
+            <i class="fas fa-book"></i> Documentation
+          </button>
+        </div>
+      </div>
+      
+      <div class="hero-right animate-scale delay-2">
+        <div class="stats-grid">
+          <div class="stat-item">
+            <h3>$42B+</h3>
+            <p>Annual volume</p>
+          </div>
+          <div class="stat-item">
+            <h3>99.999%</h3>
+            <p>Uptime SLA</p>
+          </div>
+          <div class="stat-item">
+            <h3>45+</h3>
+            <p>Countries</p>
+          </div>
+          <div class="stat-item">
+            <h3>180ms</h3>
+            <p>Avg latency</p>
+          </div>
+        </div>
+        <hr class="divider">
+        <div class="metrics-footer">
+          <span><i class="fas fa-cloud"></i> Multi-cloud</span>
+          <span><i class="fas fa-shield-haltered"></i> Quantum-safe</span>
+          <span><i class="fas fa-bolt"></i> Real-time</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- FEATURES SECTION -->
+    <div class="section-header">
+      <h2 class="section-title animate-left">
+        <span>Enterprise-grade</span> banking platform
+      </h2>
+      <p class="section-desc animate-left delay-1">
+        Complete infrastructure with modern APIs, real-time processing, and institutional security.
+      </p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card animate-scale delay-1">
+        <span class="feature-tag"><i class="fas fa-flask"></i> New 2026</span>
+        <div class="feature-icon"><i class="fas fa-brain"></i></div>
+        <h3>AI Credit Underwriting</h3>
+        <p>Explainable AI for SME lending. 80% faster decisions with 99.5% accuracy. IFRS9 compliant.</p>
+      </div>
+      
+      <div class="feature-card animate-scale delay-2">
+        <span class="feature-tag"><i class="fas fa-bolt"></i> Real-time</span>
+        <div class="feature-icon"><i class="fas fa-coins"></i></div>
+        <h3>Tokenized Assets</h3>
+        <p>Issue, settle, and custody digital securities. Full lifecycle management with blockchain settlement.</p>
+      </div>
+      
+      <div class="feature-card animate-scale delay-3">
+        <span class="feature-tag"><i class="fas fa-shield"></i> Security</span>
+        <div class="feature-icon"><i class="fas fa-fingerprint"></i></div>
+        <h3>Biometric Fraud Shield</h3>
+        <p>Passive behavioral biometrics. Detect account takeover in under 100ms with 99.9% accuracy.</p>
+      </div>
+      
+      <div class="feature-card animate-scale delay-4">
+        <span class="feature-tag"><i class="fas fa-chart-line"></i> Alpha</span>
+        <div class="feature-icon"><i class="fas fa-chart-pie"></i></div>
+        <h3>Treasury AI</h3>
+        <p>Intraday liquidity forecasting with 97% accuracy. Real-time cash optimization.</p>
+      </div>
+      
+      <div class="feature-card animate-scale delay-5">
+        <span class="feature-tag"><i class="fas fa-wallet"></i> Launch</span>
+        <div class="feature-icon"><i class="fas fa-wallet"></i></div>
+        <h3>Embedded Wallet SDK</h3>
+        <p>White-label digital wallets. 3 lines of code. 50+ currencies, crypto/fiat support.</p>
+      </div>
+      
+      <div class="feature-card animate-scale delay-6">
+        <span class="feature-tag"><i class="fas fa-cloud"></i> Beta</span>
+        <div class="feature-icon"><i class="fas fa-cloud-arrow-up"></i></div>
+        <h3>Multi-Cloud Mesh</h3>
+        <p>AWS, Azure, GCP. Active-active with zero-downtime failover. 99.999% availability.</p>
+      </div>
+    </div>
+
+    <!-- PLATFORM UPDATES -->
+    <div style="margin-top: 40px;">
+      <h2 style="font-size: 1.8rem; font-weight: 700; margin-bottom: 32px; color: var(--white);" class="animate-right">
+        Latest <span style="color: var(--gold);">updates</span>
+      </h2>
+    </div>
+
+    <div class="updates-grid">
+      <div class="update-card animate-rotate delay-1">
+        <span class="update-badge">v2.7.0</span>
+        <div class="update-icon"><i class="fas fa-globe"></i></div>
+        <h4>ISO 20022 Hub</h4>
+        <p>Full MX messaging. FedNow, SEPA, SWIFT. Sub-25ms latency.</p>
+      </div>
+      
+      <div class="update-card animate-rotate delay-2">
+        <span class="update-badge">NEW</span>
+        <div class="update-icon"><i class="fas fa-lock"></i></div>
+        <h4>Post-Quantum VPN</h4>
+        <p>NIST certified. CRYSTALS-Kyber encryption for inter-bank links.</p>
+      </div>
+      
+      <div class="update-card animate-rotate delay-3">
+        <span class="update-badge">EARLY</span>
+        <div class="update-icon"><i class="fas fa-file-invoice"></i></div>
+        <h4>Regulatory Ledger</h4>
+        <p>Real-time audit trails. FINRA, BaFin, MAS, FCA compliant.</p>
+      </div>
+      
+      <div class="update-card animate-rotate delay-4">
+        <span class="update-badge">HOT</span>
+        <div class="update-icon"><i class="fas fa-phone"></i></div>
+        <h4>Voice Banking AI</h4>
+        <p>Conversational IVR. 95% intent recognition. Multi-language.</p>
+      </div>
+      
+      <div class="update-card animate-rotate delay-5">
+        <span class="update-badge">v2.3</span>
+        <div class="update-icon"><i class="fas fa-network-wired"></i></div>
+        <h4>Open Finance 3.0</h4>
+        <p>FAPI 2.0 compliant. Premium APIs with enriched transaction data.</p>
+      </div>
+      
+      <div class="update-card animate-rotate delay-6">
+        <span class="update-badge">ALPHA</span>
+        <div class="update-icon"><i class="fas fa-chart-scatter"></i></div>
+        <h4>Robo-Advisor Pro</h4>
+        <p>Automated ETF portfolios. Tax-loss harvesting. Rebalancing.</p>
+      </div>
+      
+      <div class="update-card animate-rotate delay-7">
+        <span class="update-badge">NEW</span>
+        <div class="update-icon"><i class="fas fa-building"></i></div>
+        <h4>Commercial Cards</h4>
+        <p>Virtual & physical. Spend controls. Real-time reconciliation.</p>
+      </div>
+      
+      <div class="update-card animate-rotate delay-8">
+        <span class="update-badge">BETA</span>
+        <div class="update-icon"><i class="fas fa-leaf"></i></div>
+        <h4>Green Finance</h4>
+        <p>ESG scoring. Carbon tracking. Sustainability-linked loans.</p>
+      </div>
+    </div>
+
+    <!-- SHOWCASE BANNER -->
+    <div class="showcase animate-blur">
+      <div class="showcase-text">
+        <h2><i class="fas fa-gem"></i> Green Finance Suite</h2>
+        <p>Sustainability-linked lending, ESG reporting, and carbon tracking. Available Q2 2026.</p>
+      </div>
+      <div class="pill-group">
+        <span class="pill"><i class="fas fa-leaf"></i> EU Taxonomy</span>
+        <span class="pill"><i class="fas fa-chart-line"></i> Real-time ESG</span>
+        <span class="pill"><i class="fas fa-handshake"></i> 15 Partners</span>
+      </div>
+    </div>
+
+    <!-- LATTER SLIDER - UNIQUE ANIMATION SECTION -->
+    <div class="latter-slider">
+      <div class="latter-header">
+        <div class="latter-title">
+          <i class="fas fa-scroll"></i>
+          <!-- <h2 class="animate-down">The <span>Latter Slider</span></h2> -->
+        </div>
+        <div class="latter-controls">
+          <!-- <button class="latter-control" id="prevLatter"> -->
+            <!-- <i class="fas fa-chevron-left"></i> -->
+          </button>
+          <!-- <button class="latter-control" id="nextLatter"> -->
+            <!-- <i class="fas fa-chevron-right"></i> -->
+          </button>
+        </div>
+      </div>
+      
+      <div class="latter-grid" id="latterGrid">
+        <div class="latter-card animate-rotate delay-1">
+          <div class="latter-card-icon"><i class="fas fa-newspaper"></i></div>
+          <h3>API v3.0 Release</h3>
+          <p>Introducing real-time webhooks, enhanced security, and 3x faster response times.</p>
+          <div class="latter-meta">
+            <span class="latter-date"><i class="fas fa-calendar"></i> 2 days ago</span>
+            <span class="latter-badge">NEW</span>
+          </div>
+        </div>
+        
+        <div class="latter-card animate-rotate delay-2">
+          <div class="latter-card-icon"><i class="fas fa-chart-line"></i></div>
+          <h3>Q1 2026 Report</h3>
+          <p>45% growth in transaction volume. 12 new enterprise clients onboarded.</p>
+          <div class="latter-meta">
+            <span class="latter-date"><i class="fas fa-calendar"></i> 1 week ago</span>
+            <span class="latter-badge">REPORT</span>
+          </div>
+        </div>
+        
+        <div class="latter-card animate-rotate delay-3">
+          <div class="latter-card-icon"><i class="fas fa-shield"></i></div>
+          <h3>SOC2 Type II Certified</h3>
+          <p>Successfully completed SOC2 Type II audit with zero findings.</p>
+          <div class="latter-meta">
+            <span class="latter-date"><i class="fas fa-calendar"></i> 2 weeks ago</span>
+            <span class="latter-badge">CERTIFIED</span>
+          </div>
+        </div>
+        
+        <div class="latter-card animate-rotate delay-4">
+          <div class="latter-card-icon"><i class="fas fa-users"></i></div>
+          <h3>Developer Community</h3>
+          <p>Join 5,000+ developers building on Stackly. New Discord community launched.</p>
+          <div class="latter-meta">
+            <span class="latter-date"><i class="fas fa-calendar"></i> 3 weeks ago</span>
+            <span class="latter-badge">COMMUNITY</span>
+          </div>
+        </div>
+        
+        <div class="latter-card animate-rotate delay-5">
+          <div class="latter-card-icon"><i class="fas fa-globe"></i></div>
+          <h3>Asia Pacific Expansion</h3>
+          <p>New data centers in Singapore and Tokyo. 40% lower latency for APAC region.</p>
+          <div class="latter-meta">
+            <span class="latter-date"><i class="fas fa-calendar"></i> 1 month ago</span>
+            <span class="latter-badge">EXPANSION</span>
+          </div>
+        </div>
+        
+        <div class="latter-card animate-rotate delay-6">
+          <div class="latter-card-icon"><i class="fas fa-robot"></i></div>
+          <h3>AI Underwriting GA</h3>
+          <p>General availability of AI-powered credit underwriting. Now available to all clients.</p>
+          <div class="latter-meta">
+            <span class="latter-date"><i class="fas fa-calendar"></i> 1 month ago</span>
+            <span class="latter-badge">GA</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NEWSLETTER - NO AUTO COMPLETE -->
+    <div class="newsletter">
+      <div>
+        <h3 class="animate-up">Subscribe to platform updates</h3>
+        <p class="animate-up delay-1">Weekly product updates, API changes, and engineering insights.</p>
+      </div>
+      <div style="width: 100%; max-width: 500px;">
+        <div class="newsletter-form">
+          <input type="email" id="notifyEmail" placeholder="Your work email" class="newsletter-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+          <button class="btn btn-primary" id="notifyBtn" style="padding: 14px 32px;">
+            <i class="fas fa-paper-plane"></i> Subscribe
+          </button>
+        </div>
+        <div id="notifyMessage" class="validation-message"></div>
+      </div>
+    </div>
+
+    <!-- SLIDER -->
+    <div style="margin: 60px 0 40px;">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 28px; flex-wrap: wrap;">
+        <h2 style="font-size: 1.8rem; font-weight: 700; color: var(--white);" class="animate-left">
+          Banking <span style="color: var(--gold);">in action</span>
+        </h2>
+      </div>
+      
+      <div class="swiper mySwiper animate-scale">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide">
+            <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?q=80&w=2070&auto=format&fit=crop" alt="Banking">
+            <div class="slide-caption">Unified Ledger <span>v3.2</span></div>
+          </div>
+          <div class="swiper-slide">
+            <img src="https://images.unsplash.com/photo-1642790551116-18e150f248e3?q=80&w=2070&auto=format&fit=crop" alt="AI">
+            <div class="slide-caption">AI Fraud Detection <span>Real-time</span></div>
+          </div>
+          <div class="swiper-slide">
+            <img src="https://images.unsplash.com/photo-1589216532372-1c2a367900d9?q=80&w=2071&auto=format&fit=crop" alt="Payments">
+            <div class="slide-caption">Cross-border <span>ISO 20022</span></div>
+          </div>
+          <div class="swiper-slide">
+            <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?q=80&w=2070&auto=format&fit=crop" alt="Wealth">
+            <div class="slide-caption">Wealth Management <span>Robo-advisor</span></div>
+          </div>
+        </div>
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-brand animate-left">
+          <div style="font-size: 1.5rem; font-weight: 700; color: var(--white); margin-bottom: 16px;">
+            STACKLY<span style="color: var(--gold);">.</span>
+          </div>
+          <p>The most trusted banking infrastructure for tier-1 financial institutions. Powering the future of finance.</p>
+          <div class="social-links">
+            <a href="404.html" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+            <a href="404.html" class="social-icon"><i class="fab fa-github"></i></a>
+            <a href="404.html" class="social-icon"><i class="fab fa-twitter"></i></a>
+            <a href="404.html" class="social-icon"><i class="fab fa-discord"></i></a>
+          </div>
+        </div>
+        
+        <div class="footer-links animate-up delay-2">
+          <div class="footer-col">
+            <p>Products</p>
+            <a href="404.html">Core Banking</a>
+            <a href="404.html">Payments Hub</a>
+            <a href="404.html">Lending Suite</a>
+            <a href="404.html">Wealth Platform</a>
+            <a href="404.html">Card Issuing</a>
+          </div>
+          <div class="footer-col">
+            <p>Developers</p>
+            <a href="404.html">Documentation</a>
+            <a href="404.html">API Reference</a>
+            <a href="404.html">Status</a>
+            <a href="404.html">Changelog</a>
+            <a href="404.html">Postman</a>
+          </div>
+          <div class="footer-col">
+            <p>Company</p>
+            <a href="404.html">About Us</a>
+            <a href="404.html">Careers</a>
+            <a href="404.html">Compliance</a>
+            <a href="404.html">Contact</a>
+            <a href="404.html">Press</a>
+          </div>
+        </div>
+        
+        <div class="footer-newsletter animate-right delay-3">
+          <p style="font-weight: 600; color: var(--white); margin-bottom: 20px;">Stay informed</p>
+          <p style="color: var(--gray); margin-bottom: 20px; font-size: 0.9rem;">Get the latest product updates and industry insights.</p>
+          <div class="newsletter-form" style="flex-direction: column;">
+            <input type="email" id="subscribeEmail" placeholder="Your email" class="newsletter-input" style="width: 100%;" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+            <button class="btn btn-secondary" id="subscribeBtn" style="width: 100%;">Subscribe</button>
+          </div>
+          <div id="subscribeMessage" class="validation-message"></div>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <span>© 2026 Stackly AG. All rights reserved. SOC2 Type II · ISO 27001</span>
+        <span><i class="fas fa-globe"></i> India · New York · Singapore · Tokyo</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Swiper JS -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script>
+    // Initialize Swiper
+    new Swiper(".mySwiper", {
+      slidesPerView: 1,
+      loop: true,
+      autoplay: { delay: 5000, disableOnInteraction: false },
+      pagination: { el: ".swiper-pagination", clickable: true },
+      navigation: { nextEl: ".swiper-button-next", prevEl: ".swiper-button-prev" },
+      effect: "fade",
+      fadeEffect: { crossFade: true },
+      speed: 800
+    });
+
+    // Latter Slider Navigation
+    const latterGrid = document.getElementById('latterGrid');
+    const prevLatter = document.getElementById('prevLatter');
+    const nextLatter = document.getElementById('nextLatter');
+    
+    if (latterGrid && prevLatter && nextLatter) {
+      let scrollAmount = 0;
+      const cardWidth = 340 + 24; // card width + gap
+      
+      nextLatter.addEventListener('click', () => {
+        if (window.innerWidth > 992) {
+          scrollAmount = Math.min(scrollAmount + cardWidth, latterGrid.scrollWidth - latterGrid.clientWidth);
+          latterGrid.style.transform = `translateX(-${scrollAmount}px)`;
+          latterGrid.style.transition = 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)';
+        }
+      });
+      
+      prevLatter.addEventListener('click', () => {
+        if (window.innerWidth > 992) {
+          scrollAmount = Math.max(scrollAmount - cardWidth, 0);
+          latterGrid.style.transform = `translateX(-${scrollAmount}px)`;
+          latterGrid.style.transition = 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)';
+        }
+      });
+      
+      window.addEventListener('resize', () => {
+        if (window.innerWidth <= 992) {
+          latterGrid.style.transform = 'translateX(0)';
+          scrollAmount = 0;
+        }
+      });
+    }
+
+    // Mobile Menu
+    const toggleBtn = document.getElementById('mobileMenuToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    const body = document.body;
+
+    if (toggleBtn && mobileNav) {
+      toggleBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        
+        mobileNav.classList.toggle('show');
+        const icon = toggleBtn.querySelector('i');
+        
+        if (mobileNav.classList.contains('show')) {
+          icon.classList.remove('fa-bars');
+          icon.classList.add('fa-times');
+          body.classList.add('menu-open');
+        } else {
+          icon.classList.remove('fa-times');
+          icon.classList.add('fa-bars');
+          body.classList.remove('menu-open');
+        }
+      });
+
+      mobileNav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileNav.classList.remove('show');
+          toggleBtn.querySelector('i').classList.remove('fa-times');
+          toggleBtn.querySelector('i').classList.add('fa-bars');
+          body.classList.remove('menu-open');
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!toggleBtn.contains(e.target) && !mobileNav.contains(e.target)) {
+          mobileNav.classList.remove('show');
+          const icon = toggleBtn.querySelector('i');
+          if (icon) {
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+          }
+          body.classList.remove('menu-open');
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && mobileNav.classList.contains('show')) {
+          mobileNav.classList.remove('show');
+          toggleBtn.querySelector('i').classList.remove('fa-times');
+          toggleBtn.querySelector('i').classList.add('fa-bars');
+          body.classList.remove('menu-open');
+        }
+      });
+    }
+
+    // Email validation
+    function validateEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.toLowerCase());
+    }
+
+    // Notify button - No auto complete
+    const notifyBtn = document.getElementById('notifyBtn');
+    const notifyEmail = document.getElementById('notifyEmail');
+    const notifyMessage = document.getElementById('notifyMessage');
+
+    if (notifyBtn && notifyEmail && notifyMessage) {
+      // Clear any auto-filled values
+      notifyEmail.value = '';
+      
+      notifyBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        const email = notifyEmail.value.trim();
+        
+        if (!email) {
+          notifyMessage.className = 'validation-message show error';
+          notifyMessage.innerHTML = '<i class="fas fa-exclamation-circle"></i> Please enter your email';
+        } else if (!validateEmail(email)) {
+          notifyMessage.className = 'validation-message show error';
+          notifyMessage.innerHTML = '<i class="fas fa-exclamation-circle"></i> Please enter a valid email';
+        } else {
+          notifyMessage.className = 'validation-message show success';
+          notifyMessage.innerHTML = '<i class="fas fa-check-circle"></i> Thanks! You\'re subscribed.';
+          notifyEmail.value = '';
+          setTimeout(() => notifyMessage.classList.remove('show'), 5000);
+        }
+      });
+
+      notifyEmail.addEventListener('input', () => {
+        notifyMessage.classList.remove('show');
+      });
+    }
+
+    // Subscribe button - No auto complete
+    const subscribeBtn = document.getElementById('subscribeBtn');
+    const subscribeEmail = document.getElementById('subscribeEmail');
+    const subscribeMessage = document.getElementById('subscribeMessage');
+
+    if (subscribeBtn && subscribeEmail && subscribeMessage) {
+      // Clear any auto-filled values
+      subscribeEmail.value = '';
+      
+      subscribeBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        const email = subscribeEmail.value.trim();
+        
+        if (!email) {
+          subscribeMessage.className = 'validation-message show error';
+          subscribeMessage.innerHTML = '<i class="fas fa-exclamation-circle"></i> Please enter your email';
+        } else if (!validateEmail(email)) {
+          subscribeMessage.className = 'validation-message show error';
+          subscribeMessage.innerHTML = '<i class="fas fa-exclamation-circle"></i> Please enter a valid email';
+        } else {
+          subscribeMessage.className = 'validation-message show success';
+          subscribeMessage.innerHTML = '<i class="fas fa-check-circle"></i> Successfully subscribed!';
+          subscribeEmail.value = '';
+          setTimeout(() => subscribeMessage.classList.remove('show'), 5000);
+        }
+      });
+
+      subscribeEmail.addEventListener('input', () => {
+        subscribeMessage.classList.remove('show');
+      });
+    }
+
+    // Close menu on resize
+    window.addEventListener('resize', function() {
+      if (window.innerWidth > 992 && mobileNav?.classList.contains('show')) {
+        mobileNav.classList.remove('show');
+        const icon = toggleBtn?.querySelector('i');
+        if (icon) {
+          icon.classList.remove('fa-times');
+          icon.classList.add('fa-bars');
+        }
+        body.classList.remove('menu-open');
+      }
+    });
+
+    // Disable browser autocomplete for all forms
+    document.addEventListener('DOMContentLoaded', function() {
+      // Clear any pre-filled values
+      if (notifyEmail) notifyEmail.value = '';
+      if (subscribeEmail) subscribeEmail.value = '';
+      
+      // Prevent autofill
+      setTimeout(() => {
+        if (notifyEmail) notifyEmail.value = '';
+        if (subscribeEmail) subscribeEmail.value = '';
+      }, 100);
+    });
+  </script>
+</body>
+</html>
